@@ -1,0 +1,17 @@
+# KiCad
+*.kicad_prl
+*.kicad_pcb.lck
+*~*.lck
+*-backups/
+*.bak
+_autosave-*
+
+# Blender
+*.blend1
+
+# MCP / tooling
+.playwright-mcp/
+
+# OS
+.DS_Store
+Thumbs.db
