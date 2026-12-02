@@ -1,7 +1,3 @@
-<p align="center">
-  <img src=".others/circuit.gif" width="420" alt="Circuit traces">
-</p>
-
 <h1 align="center">OwnitBox</h1>
 
 <p align="center">
@@ -67,7 +63,7 @@ Koncept samostatného výukového routeru/switche s Radxa Zero 3W, 4× GbE porte
 
 ```text
 ownitbox/
-├── .others/                   # Vizuály a animace pro README
+├── README.md
 └── prototyp/
     ├── ver 0.1/               # Koncept samostatné desky (3D + BOM)
     └── ver 0.2/               # Aktuální verze – RPi Zero HAT
@@ -81,7 +77,3 @@ ownitbox/
 - **3D modely:** otevři `.blend` v Blenderu nebo `.stl` v libovolném 3D prohlížeči / sliceru.
 - **PCB návrh:** otevři [`prototyp/ver 0.2/pcb/ownithat.kicad_pro`](prototyp/ver%200.2/pcb/ownithat.kicad_pro) v **KiCadu 9**.
 - **Výroba PCB:** nahraj `ownithat-gerbers.zip`, `ownithat-jlcpcb-bom.csv` a `ownithat-jlcpcb-cpl.csv` na JLCPCB.
-
-<p align="center">
-  <img src=".others/chip.gif" width="140" alt="Chip animation">
-</p>
