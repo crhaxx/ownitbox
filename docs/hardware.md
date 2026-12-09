@@ -46,7 +46,7 @@ Samostatný výukový router/switch s Radxa Zero 3W, 4× GbE portem, konzolí RJ
 ```text
 ownitbox/
 ├── README.md
-├── app/                     # mobilní landing page Ownit Box (Expo)
+├── app/                     # Ownit Box: Domov, Připojit se, Info (Expo)
 ├── docs/
 │   ├── hardware.md          # tahle stránka
 │   ├── software.md          # landing page a rozhraní HATu

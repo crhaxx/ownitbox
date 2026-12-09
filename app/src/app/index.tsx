@@ -1,6 +1,6 @@
-import { ScrollView, Text, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Text, View } from "react-native";
 import { LogoMark } from "@/components/logo-mark";
+import { Screen } from "@/components/screen";
 import { colors, radius, spacing, type } from "@/theme";
 
 const values = [
@@ -18,19 +18,9 @@ const values = [
   },
 ];
 
-export default function LandingScreen() {
-  const insets = useSafeAreaInsets();
-
+export default function HomeScreen() {
   return (
-    <ScrollView
-      style={{ flex: 1, backgroundColor: colors.paper }}
-      contentContainerStyle={{
-        paddingTop: insets.top + spacing.xxl,
-        paddingHorizontal: spacing.xl,
-        paddingBottom: insets.bottom + spacing.xxl,
-        gap: spacing.xl,
-      }}
-    >
+    <Screen>
       <View style={{ gap: spacing.md }}>
         <LogoMark size={72} />
         <Text style={type.wordmark}>Ownit Box</Text>
@@ -64,6 +54,6 @@ export default function LandingScreen() {
           </View>
         ))}
       </View>
-    </ScrollView>
+    </Screen>
   );
 }

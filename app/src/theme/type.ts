@@ -19,6 +19,18 @@ export const type = {
     lineHeight: 38,
     color: colors.plum,
   },
+  pageTitle: {
+    fontFamily: font.bold,
+    fontSize: 28,
+    lineHeight: 34,
+    color: colors.plum,
+  },
+  button: {
+    fontFamily: font.bold,
+    fontSize: 17,
+    lineHeight: 22,
+    color: colors.plum,
+  },
   body: {
     fontFamily: font.regular,
     fontSize: 16,

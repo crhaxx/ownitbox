@@ -2,7 +2,7 @@
 
 V repozitáři jsou dvě vrstvy.
 
-**Mobilní aplikace** ve složce [`app/`](../app) je úvodní stránka Ownit Box (Expo). Vizuál bere z [design booku](ownit-design-book.pdf): logo, název, věta „Nauč se techniku rukama.“ a zásady Prakticky, Srozumitelně a Bezpečně. Spuštění:
+**Mobilní aplikace** ve složce [`app/`](../app) je Ownit Box (Expo). Má tři záložky: Domov, Připojit se a Info. Vizuál bere z [design booku](ownit-design-book.pdf). Spuštění:
 
 ```bash
 cd app && npx expo start
