@@ -24,5 +24,6 @@ Starší **[ver 0.1](prototyp/ver%200.1)** je koncept samostatného výukového 
 |---|---|
 | **[Hardware](docs/hardware.md)** | Verze desek, součástky, 3D modely, KiCad a podklady pro výrobu |
 | **[Software](docs/software.md)** | Rozhraní HATu ver 0.2: sběrnice, GPIO, displej, EEPROM |
+| **[Design book](docs/ownit-design-book.pdf)** | Vizuální identita: logo, barvy, písmo a tón |
 
 Detailní kusovníky zůstávají u jednotlivých verzí: [`ver 0.2`](prototyp/ver%200.2/hat-komponenty.md) a [`ver 0.1`](prototyp/ver%200.1/komponenty.md).
