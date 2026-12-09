@@ -1,0 +1,41 @@
+---
+description: Formát commit zpráv, aby z nich další agenti poznali, co se změnilo
+alwaysApply: true
+---
+
+# Commity
+
+Každý commit v Ownit Box má tvar `typ(část): věta s výsledkem` a pod tím odrážky. Piš česky. Stejné pravidlo je v kořenovém `AGENTS.md`.
+
+```
+typ(část): věta, která pojmenuje výsledek změny
+
+- Co se změnilo a v kterých souborech.
+- Jak se to chová teď a co bylo jinak předtím, když na tom záleží.
+- Proč se to měnilo a na co má navazující agent dát pozor.
+```
+
+První řádek má dávat smysl sám. Tělo je povinné, jakmile se mění chování, vzhled, hardware, dokumentace nebo víc než jeden soubor. Z odrážek musí jít pokračovat bez rekonstrukce z diffu.
+
+Typ: `feat`, `fix`, `docs`, `refactor`, `style`, `perf`, `test`, `build`, `chore`.
+
+Část systému, nové jméno jen když žádné nesedí:
+
+- `app-home` — Domov, `app/src/app/index.tsx`
+- `app-connect` — Připojit se, `app/src/app/connect.tsx`
+- `app-info` — Info, `app/src/app/info.tsx`
+- `app-theme` — tokeny vzhledu, `app/src/theme/`
+- `app` — layout, komponenty, závislosti, `app.json`
+- `docs` — `docs/` a `README.md`
+- `hat` — HAT ver 0.2
+- `repo` — kořen a pravidla pro agenty
+
+```
+feat(app-home): Úvodní stránka drží hierarchii z design booku
+
+- V `app/src/app/index.tsx` je nadpis, podnadpis a logo ve velikostech z `app/src/theme/type.ts`.
+- Barvy jdou z `app/src/theme/colors.ts`, žádná barva není zapsaná přímo v obrazovce.
+- Záložky Připojit se a Info se neměnily.
+```
+
+Do zprávy nepatří `update`, `wip`, samotný název souboru ani tajné údaje.

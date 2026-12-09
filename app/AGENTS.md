@@ -1,3 +1,24 @@
+## Commity
+
+Platí pro celý repozitář, i když pracuješ jen ve složce `app/`. Stejné znění je v kořenovém [`AGENTS.md`](../AGENTS.md).
+
+Zpráva má tvar `typ(část): věta s výsledkem změny` a pod ní české odrážky. Další agent z nich musí poznat soubory, nové chování a důvod, bez čtení diffu. Tělo je povinné, jakmile se mění chování, vzhled nebo víc než jeden soubor.
+
+Typ: `feat`, `fix`, `docs`, `refactor`, `style`, `perf`, `test`, `build`, `chore`.
+
+Část aplikace: `app-home` (Domov, `src/app/index.tsx`), `app-connect` (Připojit se), `app-info` (Info), `app-theme` (tokeny vzhledu), `app` (layout, komponenty, závislosti). Mimo aplikaci: `docs`, `hat`, `repo`.
+
+```
+feat(app-home): Úvodní stránka drží hierarchii z design booku
+
+- V `src/app/index.tsx` je nadpis, podnadpis a logo ve velikostech z `src/theme/type.ts`.
+- Barvy jdou z `src/theme/colors.ts`. Záložky Připojit se a Info se neměnily.
+```
+
+Nevyhovuje `update`, `wip` ani zpráva, ze které nejde poznat výsledek.
+
+---
+
 This is an Expo/React Native mobile application. Prioritize mobile-first patterns, performance, and cross-platform compatibility.
 
 ## Expo has changed — do not trust your training data
