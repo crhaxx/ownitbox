@@ -1,8 +1,8 @@
-<h1 align="center">OwnitBox</h1>
+<h1 align="center">Ownit Box</h1>
 
 <p align="center">
-  <strong>Výukový hardware pro studenty IT.</strong><br>
-  PCB návrhy, 3D modely, gerbery a kusovníky pro vlastní školní zařízení.
+  <strong>Výukový systém pro sítě a kyberbezpečnost.</strong><br>
+  Mobilní úvodní stránka a podklady k vlastnímu školnímu zařízení.
 </p>
 
 <p align="center">
@@ -14,16 +14,22 @@
 
 ---
 
-Aktuální verze je **[Ownit HAT ver 0.2](prototyp/ver%200.2)**: rozšiřující deska 65 × 30 mm na Raspberry Pi Zero W / Zero 2 W. Má Ethernet 10/100, malý OLED, tři tlačítka a napájení z USB-C.
+Aktuální hardware je **[Ownit HAT ver 0.2](prototyp/ver%200.2)**: rozšiřující deska 65 × 30 mm na Raspberry Pi Zero W / Zero 2 W. Má Ethernet 10/100, malý OLED, tři tlačítka a napájení z USB-C.
 
 Starší **[ver 0.1](prototyp/ver%200.1)** je koncept samostatného výukového routeru/switche.
+
+Mobilní aplikace ve složce [`app/`](app) je úvodní stránka Ownit Box. Landing podle design booku: logo, věta „Nauč se techniku rukama.“ a zásady.
+
+```bash
+cd app && npx expo start
+```
 
 ## Dokumentace
 
 | | O čem to je |
 |---|---|
 | **[Hardware](docs/hardware.md)** | Verze desek, součástky, 3D modely, KiCad a podklady pro výrobu |
-| **[Software](docs/software.md)** | Rozhraní HATu ver 0.2: sběrnice, GPIO, displej, EEPROM |
+| **[Software](docs/software.md)** | Landing page v `app/` a rozhraní HATu ver 0.2 |
 | **[Design book](docs/ownit-design-book.pdf)** | Vizuální identita: logo, barvy, písmo a tón |
 
 Detailní kusovníky zůstávají u jednotlivých verzí: [`ver 0.2`](prototyp/ver%200.2/hat-komponenty.md) a [`ver 0.1`](prototyp/ver%200.1/komponenty.md).

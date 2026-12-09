@@ -1,8 +1,14 @@
 # Software
 
-Kód, který poběží na Raspberry Pi Zero W / Zero 2 W s nasazeným [Ownit HAT ver 0.2](hardware.md). Aplikační kód v repozitáři zatím není. Tahle stránka popisuje rozhraní ze schématu `prototyp/ver 0.2/pcb/ownithat.kicad_sch`, podle kterého se software píše.
+V repozitáři jsou dvě vrstvy.
 
-`ver 0.1` je jen hardwarový koncept a softwarové rozhraní k ní tu není.
+**Mobilní aplikace** ve složce [`app/`](../app) je úvodní stránka Ownit Box (Expo). Vizuál bere z [design booku](ownit-design-book.pdf): logo, název, věta „Nauč se techniku rukama.“ a zásady Prakticky, Srozumitelně a Bezpečně. Spuštění:
+
+```bash
+cd app && npx expo start
+```
+
+**Rozhraní HATu** verze 0.2 níže je ze schématu `prototyp/ver 0.2/pcb/ownithat.kicad_sch`. Podle něj se píše kód na Raspberry Pi Zero W / Zero 2 W s nasazeným [Ownit HAT](hardware.md). `ver 0.1` je jen hardwarový koncept a rozhraní k ní tu není.
 
 ## Co deska softwaru nabízí
 

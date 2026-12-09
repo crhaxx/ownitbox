@@ -1,7 +1,8 @@
 {
   "expo": {
-    "name": "Ownit",
+    "name": "Ownit Box",
     "slug": "app",
+    "scheme": "ownit",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -20,6 +21,12 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-image",
+      "expo-splash-screen"
+    ]
   }
 }

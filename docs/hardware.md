@@ -46,9 +46,11 @@ Samostatný výukový router/switch s Radxa Zero 3W, 4× GbE portem, konzolí RJ
 ```text
 ownitbox/
 ├── README.md
+├── app/                     # mobilní landing page Ownit Box (Expo)
 ├── docs/
 │   ├── hardware.md          # tahle stránka
-│   └── software.md          # rozhraní pro kód na Pi
+│   ├── software.md          # landing page a rozhraní HATu
+│   └── ownit-design-book.pdf
 └── prototyp/
     ├── ver 0.1/             # koncept samostatné desky (3D + BOM)
     └── ver 0.2/             # aktuální verze – RPi Zero HAT
