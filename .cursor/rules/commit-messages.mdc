@@ -21,9 +21,9 @@ Typ: `feat`, `fix`, `docs`, `refactor`, `style`, `perf`, `test`, `build`, `chore
 
 Část systému, nové jméno jen když žádné nesedí:
 
-- `app-home` — Domov, `app/src/app/index.tsx`
-- `app-connect` — Připojit se, `app/src/app/connect.tsx`
-- `app-info` — Info, `app/src/app/info.tsx`
+- `app-home` — Domov, `app/src/app/(tabs)/index.tsx`
+- `app-connect` — Připojit se, `app/src/app/(tabs)/connect.tsx`
+- `app-info` — Info, `app/src/app/(tabs)/info.tsx`
 - `app-theme` — tokeny vzhledu, `app/src/theme/`
 - `app` — layout, komponenty, závislosti, `app.json`
 - `docs` — `docs/` a `README.md`
@@ -33,7 +33,7 @@ Typ: `feat`, `fix`, `docs`, `refactor`, `style`, `perf`, `test`, `build`, `chore
 ```
 feat(app-home): Úvodní stránka drží hierarchii z design booku
 
-- V `app/src/app/index.tsx` je nadpis, podnadpis a logo ve velikostech z `app/src/theme/type.ts`.
+- V `app/src/app/(tabs)/index.tsx` je nadpis, podnadpis a logo ve velikostech z `app/src/theme/type.ts`.
 - Barvy jdou z `app/src/theme/colors.ts`, žádná barva není zapsaná přímo v obrazovce.
 - Záložky Připojit se a Info se neměnily.
 ```

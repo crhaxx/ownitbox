@@ -1,12 +1,19 @@
 import { Text, View } from "react-native";
+import Constants from "expo-constants";
 import { Screen } from "@/components/screen";
 import { spacing, type } from "@/theme";
 
+const appVersion =
+  Constants.expoConfig?.version ?? Constants.nativeAppVersion ?? "—";
+
 const facts = [
-  { label: "Zařízení", value: "Ownit HAT 0.2 na Raspberry Pi Zero W nebo Zero 2 W" },
+  {
+    label: "Zařízení",
+    value: "Ownit HAT 0.2 na Raspberry Pi Zero W nebo Zero 2 W",
+  },
   { label: "Síť", value: "Ethernet 10/100" },
   { label: "Na desce", value: "OLED 128×32, tři tlačítka, USB-C" },
-  { label: "Aplikace", value: "1.0.0" },
+  { label: "Aplikace", value: appVersion },
 ];
 
 export default function InfoScreen() {
@@ -30,6 +37,11 @@ export default function InfoScreen() {
           </View>
         ))}
       </View>
+
+      <Text style={type.note}>
+        Podrobnosti k hardwaru a rozhraní HATu jsou v dokumentaci repozitáře
+        (docs/hardware.md a docs/software.md).
+      </Text>
     </Screen>
   );
 }

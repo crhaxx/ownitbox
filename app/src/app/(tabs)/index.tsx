@@ -1,4 +1,5 @@
-import { Text, View } from "react-native";
+import { Text, View, Pressable } from "react-native";
+import { Link } from "expo-router";
 import { LogoMark } from "@/components/logo-mark";
 import { Screen } from "@/components/screen";
 import { colors, radius, spacing, type } from "@/theme";
@@ -45,6 +46,22 @@ export default function HomeScreen() {
           Pro gymnázia a střední školy, které nemají síťovou laboratoř.
         </Text>
       </View>
+
+      <Link href="/connect" asChild>
+        <Pressable
+          accessibilityRole="button"
+          style={({ pressed }) => ({
+            backgroundColor: pressed ? colors.coralDark : colors.coral,
+            borderRadius: radius.pill,
+            minHeight: 54,
+            alignItems: "center",
+            justifyContent: "center",
+            paddingHorizontal: spacing.lg,
+          })}
+        >
+          <Text style={type.button}>Připojit Ownit Box</Text>
+        </Pressable>
+      </Link>
 
       <View style={{ gap: spacing.xl }}>
         {values.map((value) => (

@@ -6,12 +6,12 @@ Zpráva má tvar `typ(část): věta s výsledkem změny` a pod ní české odr�
 
 Typ: `feat`, `fix`, `docs`, `refactor`, `style`, `perf`, `test`, `build`, `chore`.
 
-Část aplikace: `app-home` (Domov, `src/app/index.tsx`), `app-connect` (Připojit se), `app-info` (Info), `app-theme` (tokeny vzhledu), `app` (layout, komponenty, závislosti). Mimo aplikaci: `docs`, `hat`, `repo`.
+Část aplikace: `app-home` (Domov, `src/app/(tabs)/index.tsx`), `app-connect` (Připojit se), `app-info` (Info), `app-theme` (tokeny vzhledu), `app` (layout, onboarding, komponenty, závislosti). Mimo aplikaci: `docs`, `hat`, `repo`.
 
 ```
 feat(app-home): Úvodní stránka drží hierarchii z design booku
 
-- V `src/app/index.tsx` je nadpis, podnadpis a logo ve velikostech z `src/theme/type.ts`.
+- V `src/app/(tabs)/index.tsx` je nadpis, podnadpis a logo ve velikostech z `src/theme/type.ts`.
 - Barvy jdou z `src/theme/colors.ts`. Záložky Připojit se a Info se neměnily.
 ```
 

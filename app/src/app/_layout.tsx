@@ -1,7 +1,6 @@
-import { useEffect } from "react";
-import { Platform } from "react-native";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useFonts } from "expo-font";
-import { NativeTabs } from "expo-router/native-tabs";
+import { Stack, useRouter, useSegments } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import {
@@ -9,60 +8,13 @@ import {
   Montserrat_700Bold,
   Montserrat_900Black,
 } from "@expo-google-fonts/montserrat";
-import { DockTabs } from "@/components/dock-tabs";
-import { colors, font } from "@/theme";
+import {
+  readOnboardingDone,
+  writeOnboardingDone,
+} from "@/lib/onboarding";
+import { OnboardingGateContext } from "@/lib/onboarding-gate";
 
 SplashScreen.preventAutoHideAsync();
-
-// iOS: nativní lišta (iOS 26 liquid glass, starší iOS blur).
-// Android: plovoucí dock v podobě pilulky, aby lišta vypadala jako iOS.
-function IosTabs() {
-  return (
-    <NativeTabs
-      tintColor={colors.coral}
-      iconColor={{ default: colors.mauve, selected: colors.plum }}
-      blurEffect="systemChromeMaterialLight"
-      minimizeBehavior="onScrollDown"
-      labelStyle={{
-        default: {
-          fontFamily: font.regular,
-          fontSize: 11,
-          color: colors.mauve,
-        },
-        selected: {
-          fontFamily: font.bold,
-          fontSize: 11,
-          color: colors.plum,
-        },
-      }}
-    >
-      <NativeTabs.Trigger name="index">
-        <NativeTabs.Trigger.Icon
-          sf={{ default: "house", selected: "house.fill" }}
-          src={require("../../assets/tabs/home.png")}
-          renderingMode="template"
-        />
-        <NativeTabs.Trigger.Label>Domov</NativeTabs.Trigger.Label>
-      </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="connect">
-        <NativeTabs.Trigger.Icon
-          sf={{ default: "link", selected: "link.circle.fill" }}
-          src={require("../../assets/tabs/link.png")}
-          renderingMode="template"
-        />
-        <NativeTabs.Trigger.Label>Připojit se</NativeTabs.Trigger.Label>
-      </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="info">
-        <NativeTabs.Trigger.Icon
-          sf={{ default: "info.circle", selected: "info.circle.fill" }}
-          src={require("../../assets/tabs/info.png")}
-          renderingMode="template"
-        />
-        <NativeTabs.Trigger.Label>Info</NativeTabs.Trigger.Label>
-      </NativeTabs.Trigger>
-    </NativeTabs>
-  );
-}
 
 export default function RootLayout() {
   const [loaded, error] = useFonts({
@@ -70,21 +22,58 @@ export default function RootLayout() {
     Montserrat_700Bold,
     Montserrat_900Black,
   });
+  const [ready, setReady] = useState(false);
+  const [done, setDone] = useState(false);
+  const segments = useSegments();
+  const router = useRouter();
 
   useEffect(() => {
-    if (loaded || error) {
+    let cancelled = false;
+    readOnboardingDone().then((value) => {
+      if (cancelled) return;
+      setDone(value);
+      setReady(true);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    if ((loaded || error) && ready) {
       SplashScreen.hideAsync();
     }
-  }, [loaded, error]);
+  }, [loaded, error, ready]);
 
-  if (!loaded && !error) {
+  useEffect(() => {
+    if (!ready || (!loaded && !error)) return;
+    const onOnboarding = segments[0] === "onboarding";
+    if (!done && !onOnboarding) {
+      router.replace("/onboarding");
+    } else if (done && onOnboarding) {
+      router.replace("/");
+    }
+  }, [ready, done, segments, loaded, error, router]);
+
+  const complete = useCallback(async () => {
+    await writeOnboardingDone();
+    setDone(true);
+    router.replace("/");
+  }, [router]);
+
+  const gate = useMemo(() => ({ done, complete }), [done, complete]);
+
+  if ((!loaded && !error) || !ready) {
     return null;
   }
 
   return (
-    <>
+    <OnboardingGateContext.Provider value={gate}>
       <StatusBar style="dark" />
-      {Platform.OS === "android" ? <DockTabs /> : <IosTabs />}
-    </>
+      <Stack screenOptions={{ headerShown: false, animation: "fade" }}>
+        <Stack.Screen name="onboarding" />
+        <Stack.Screen name="(tabs)" />
+      </Stack>
+    </OnboardingGateContext.Provider>
   );
 }

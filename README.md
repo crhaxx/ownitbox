@@ -18,7 +18,7 @@ Aktuální hardware je **[Ownit HAT ver 0.2](prototyp/ver%200.2)**: rozšiřují
 
 Starší **[ver 0.1](prototyp/ver%200.1)** je koncept samostatného výukového routeru/switche.
 
-Mobilní aplikace ve složce [`app/`](app) má tři záložky: Domov, Připojit se a Info. Domov je landing podle design booku.
+Mobilní aplikace ve složce [`app/`](app) má po onboardingu tři záložky: Domov, Připojit se a Info. Domov je landing podle design booku.
 
 ```bash
 cd app && npx expo start
@@ -28,6 +28,7 @@ cd app && npx expo start
 
 | | O čem to je |
 |---|---|
+| **[Produkt](docs/product.md)** | Vize Ownit, cílové skupiny, byznys a první scénáře misí |
 | **[Hardware](docs/hardware.md)** | Verze desek, součástky, 3D modely, KiCad a podklady pro výrobu |
 | **[Software](docs/software.md)** | Aplikace se záložkami a rozhraní HATu ver 0.2 |
 | **[Design book](docs/ownit-design-book.pdf)** | Vizuální identita: logo, barvy, písmo a tón |

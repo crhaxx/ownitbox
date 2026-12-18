@@ -2,11 +2,19 @@
 
 V repozitáři jsou dvě vrstvy.
 
-**Mobilní aplikace** ve složce [`app/`](../app) je Ownit Box (Expo). Má tři záložky: Domov, Připojit se a Info. Vizuál bere z [design booku](ownit-design-book.pdf). Spuštění:
+**Mobilní aplikace** ve složce [`app/`](../app) je Ownit Box (Expo). Po prvním spuštění ukáže krátký onboarding, pak tři záložky: Domov, Připojit se a Info. Vizuál bere z [design booku](ownit-design-book.pdf). Spuštění:
 
 ```bash
 cd app && npx expo start
 ```
+
+Interní nativní buildy jdou přes EAS (`app/eas.json`). Nejdřív jednou `npx eas-cli@latest login` a `npx eas-cli@latest init` ve složce `app/`, pak například:
+
+```bash
+cd app && npx eas-cli@latest build --profile preview --platform android
+```
+
+Profil `development` je pro dev client, `preview` pro interní zkoušku APK/IPA. Store submit zatím není nastavený.
 
 **Rozhraní HATu** verze 0.2 níže je ze schématu `prototyp/ver 0.2/pcb/ownithat.kicad_sch`. Podle něj se píše kód na Raspberry Pi Zero W / Zero 2 W s nasazeným [Ownit HAT](hardware.md). `ver 0.1` je jen hardwarový koncept a rozhraní k ní tu není.
 
